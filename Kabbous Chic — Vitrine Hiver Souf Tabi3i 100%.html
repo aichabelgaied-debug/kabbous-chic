@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kabbous Chic — Vitrine Hiver Souf Tabi3i 100%</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            arabic: ['Amiri', 'Newsreader', 'serif']
+          },
+          colors: {
+            linen: {
+              50: '#FAF8F4',
+              100: '#F2ECE1',
+              200: '#E3D9C6'
+            },
+            charcoal: {
+              800: '#272522',
+              900: '#161513'
+            },
+            crimson: {
+              700: '#8A3826',
+              800: '#6F2A1B'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Styles éditoriaux de base pour la vitrine Kabbous Chic (sans panier ni paiement) */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F4;
+      color: #161513;
+    }
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .font-ar {
+      font-family: 'Amiri', 'Newsreader', serif;
+    }
+    .modal-transition {
+      transition: opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson-800 selection:text-white">
+  <!-- En-tête éditorial et navigation (0 € • Sans panier ni achat en ligne) -->
+  <header class="sticky top-0 z-40 border-b border-linen-200 bg-linen-50/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Identité de la marque Kabbous Chic -->
+      <a href="#" class="flex min-w-0 items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-crimson-700">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-charcoal-900 text-linen-50 shadow-2xs">
+          <!-- Emblème géométrique inspiré du patrimoine tunisien -->
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 2.5L4.5 10 12 21.5 19.5 10 12 2.5z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <span class="font-editorial block truncate text-lg font-semibold leading-none tracking-tight text-charcoal-900 sm:text-xl">
+            Kabbous Chic
+          </span>
+          <span class="mt-1 block truncate text-[11px] font-medium text-crimson-800">
+            Vitrine 0 € • Achat par message direct (DM / WhatsApp)
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation bureau -->
+      <nav aria-label="Navigation principale" class="hidden items-center gap-5 lg:flex">
+        <a href="#collection" class="text-sm font-medium text-charcoal-800 transition hover:text-crimson-800">Souf Tabi3i 100%</a>
+        <a href="#photos" class="text-sm font-medium text-charcoal-800 transition hover:text-crimson-800">Vos Photos</a>
+        <a href="#demande-directe" class="text-sm font-medium text-charcoal-800 transition hover:text-crimson-800">Message Direct</a>
+        <a href="#url-gratuite" class="text-sm font-medium text-charcoal-800 transition hover:text-crimson-800">URL Gratuite</a>
+      </nav>
+
+      <!-- Bouton d'ouverture de la modale de contact hors site -->
+      <div class="hidden sm:block">
+        <button
+          type="button"
+          data-open-modal="Les deux pièces (Cape + Veste à capuche)"
+          class="open-inquiry-modal-btn inline-flex items-center justify-center rounded-xl bg-crimson-800 px-4 py-2.5 text-sm font-semibold text-white shadow-2xs transition hover:bg-crimson-700 focus:outline-none focus:ring-2 focus:ring-crimson-700 focus:ring-offset-2"
+        >
+          Poser une question / Commander en DM
+        </button>
+      </div>
+
+      <!-- Bouton menu mobile -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        class="inline-flex shrink-0 items-center justify-center rounded-xl border border-linen-200 bg-white p-2.5 text-charcoal-900 transition hover:bg-linen-100 lg:hidden"
+      >
+        <span class="sr-only">Ouvrir le menu</span>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="hidden border-t border-linen-200 bg-linen-50 px-4 py-4 lg:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="#collection" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-medium text-charcoal-900 hover:bg-linen-100">Souf Tabi3i 100%</a>
+        <a href="#photos" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-medium text-charcoal-900 hover:bg-linen-100">Charger mes photos</a>
+        <a href="#demande-directe" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-medium text-charcoal-900 hover:bg-linen-100">Préparer un message</a>
+        <a href="#url-gratuite" class="mobile-nav-link rounded-xl px-3 py-2.5 text-sm font-medium text-charcoal-900 hover:bg-linen-100">Obtenir une URL gratuite (0 €)</a>
+        <button
+          type="button"
+          data-open-modal="Les deux pièces (Cape + Veste à capuche)"
+          class="open-inquiry-modal-btn mt-2 inline-flex items-center justify-center rounded-xl bg-crimson-800 px-4 py-3 text-sm font-semibold text-white hover:bg-crimson-700"
+        >
+          Écrire en DM / WhatsApp
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section Hero éditoriale bilingue FR / AR -->
+    <section class="border-b border-linen-200 bg-linen-50 py-12 sm:py-18 lg:py-22">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-linen-200 bg-white px-3.5 py-1 text-xs font-semibold text-crimson-800">
+                <span>🇹🇳</span>
+                <span>Kabbous Chic • Hiver Souf Tabi3i 100%</span>
+              </span>
+              <span class="inline-flex items-center rounded-full bg-linen-200/70 px-3 py-1 text-xs font-semibold text-charcoal-900">
+                Coût : 0 € • Sans panier en ligne
+              </span>
+            </div>
+
+            <h1 class="font-editorial mt-5 text-3xl font-semibold leading-[1.15] tracking-tight text-charcoal-900 sm:text-5xl lg:text-[3.25rem]">
+              L’élégance d’hiver enracinée dans notre patrimoine tunisien.
+            </h1>
+
+            <!-- Devise exacte de Kabbous Chic -->
+            <div class="mt-6 rounded-2xl border border-linen-200 bg-white p-5 shadow-2xs">
+              <p dir="rtl" lang="ar" class="font-ar text-right text-2xl font-bold leading-relaxed text-charcoal-900 sm:text-3xl">
+                من أصالة جذورنا… نصنع أناقة تحكي حكايتنا.
+              </p>
+              <p class="mt-2 text-xs leading-relaxed text-charcoal-800/80 sm:text-sm">
+                <strong>Important — Pas d’achat sur le site :</strong> il n’y a ni panier, ni paiement en ligne, ni commande automatique sur cette page. Tous les échanges, disponibilités et commandes se font <strong>directement par message (DM / WhatsApp / Instagram / Facebook)</strong>.
+              </p>
+            </div>
+
+            <p class="mt-5 text-sm leading-relaxed text-charcoal-800/85 sm:text-base">
+              <strong>Kabbous Chic</strong> célèbre la chaleur authentique de la laine naturelle (<em>Souf Tabi3i 100%</em>) et le raffinement des bordures noires au crochet ou à la broderie à travers deux pièces hivernales complémentaires : une veste / manteau à capuche et une cape / poncho ample.
+            </p>
+
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#collection" class="inline-flex items-center justify-center rounded-xl bg-charcoal-900 px-6 py-3.5 text-sm font-semibold text-linen-50 transition hover:bg-crimson-800">
+                Voir les 2 pièces en Souf Tabi3i 100%
+              </a>
+              <button
+                type="button"
+                data-open-modal="Les deux pièces (Cape + Veste à capuche)"
+                class="open-inquiry-modal-btn inline-flex items-center justify-center rounded-xl border border-linen-200 bg-white px-6 py-3.5 text-sm font-semibold text-charcoal-900 transition hover:bg-linen-100"
+              >
+                Demander des infos en DM / WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <!-- Carte repère à droite -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-linen-200 bg-white p-6 shadow-2xs sm:p-7">
+              <p class="text-xs font-semibold uppercase tracking-wider text-crimson-800">
+                Fonctionnement simple &amp; direct
+              </p>
+              <h2 class="font-editorial mt-1.5 text-2xl font-semibold text-charcoal-900">
+                Vitrine éditoriale sans intermédiaire
+              </h2>
+              <ul class="mt-4 space-y-3 text-sm text-charcoal-800/85">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-crimson-800"></span>
+                  <span><strong>0 € de frais de site :</strong> fichier HTML unique prêt à être ouvert ou publié gratuitement.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-crimson-800"></span>
+                  <span><strong>Photos chargeables sur mobile ou PC :</strong> associez <code class="rounded bg-linen-100 px-1.5 py-0.5 text-xs font-semibold">1000058911_2.jpg</code> et <code class="rounded bg-linen-100 px-1.5 py-0.5 text-xs font-semibold">1000058908_2.jpg</code> en un clic.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-crimson-800"></span>
+                  <span><strong>Contact direct :</strong> copiez un message prêt pour DM, WhatsApp, Instagram ou Facebook.</span>
+                </li>
+              </ul>
+              <div class="mt-5 rounded-xl bg-linen-100 p-4 text-xs leading-relaxed text-charcoal-900">
+                <span dir="rtl" lang="ar" class="font-ar block text-right text-base font-bold text-crimson-800">
+                  التواصل والطلب مباشرة عبر الرسائل
+                </span>
+                <span class="mt-1 block">
+                  Choisissez la pièce qui vous plaît, copiez le message et envoyez-le sur votre messagerie préférée.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 : Cartes de présentation des 2 articles d'hiver Souf Tabi3i 100% -->
+    <section id="collection" class="border-b border-linen-200 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-crimson-800">
+              Collection Hiver • Souf Tabi3i 100%
+            </p>
+            <h2 class="font-editorial mt-2 text-3xl font-semibold tracking-tight text-charcoal-900 sm:text-4xl">
+              Deux créations en laine naturelle 100% avec finitions noires
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal-800/80 sm:text-base">
+              Présentation visuelle et descriptive des deux pièces d’hiver. Aucun achat ne se fait sur cette page.
+            </p>
+          </div>
+          <span class="w-fit rounded-full border border-linen-200 bg-linen-50 px-3.5 py-1.5 text-xs font-semibold text-charcoal-900">
+            2 modèles • Sans panier
+          </span>
+        </div>
+
+        <div class="mt-10 grid gap-8 lg:grid-cols-2">
+          <!-- Carte 1 : Veste / Manteau à capuche (1000058911_2.jpg) -->
+          <article class="flex flex-col justify-between rounded-2xl border border-linen-200 bg-linen-50/70 p-6 shadow-2xs sm:p-8">
+            <div>
+              <div class="relative overflow-hidden rounded-2xl border border-linen-200 bg-white">
+                <img
+                  id="jacketImg"
+                  src="./1000058911_2.jpg"
+                  alt="Veste ou manteau d'hiver à capuche crème / blanc cassé en Souf Tabi3i 100% avec bordure noire au crochet ou à la broderie (1000058911_2.jpg)"
+                  class="h-80 w-full object-cover object-top sm:h-96"
+                />
+                <!-- Cadre visuel éditorial propre affiché tant que 1000058911_2.jpg n'est pas chargé -->
+                <div id="jacketFallback" class="hidden flex-col justify-between bg-linen-100 p-6 sm:h-96">
+                  <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-crimson-800">
+                    <span>Souf Tabi3i 100%</span>
+                    <span>1000058911_2.jpg</span>
+                  </div>
+                  <div class="my-auto flex flex-col items-center py-6 text-center">
+                    <svg class="h-28 w-28 text-charcoal-900" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M44 25c0-8 32-8 32 0l6 15H38l6-15z" fill="#FAF8F4" />
+                      <path d="M38 40L20 50l-6 27 12 4 6-18v35h54V67l6 18 12-4-6-27-18-10H38z" fill="#FAF8F4" />
+                      <line x1="60" y1="40" x2="60" y2="109" stroke-dasharray="4 3" />
+                      <rect x="39" y="75" width="15" height="16" rx="2" fill="#F2ECE1" />
+                      <rect x="66" y="75" width="15" height="16" rx="2" fill="#F2ECE1" />
+                    </svg>
+                    <p class="font-editorial mt-3 text-xl font-semibold text-charcoal-900">
+                      Veste / Manteau à Capuche
+                    </p>
+                    <p class="mt-1 max-w-xs text-xs text-charcoal-800/75">
+                      Crème / blanc cassé • Capuche, zip frontal, poches &amp; bordure noire.
+                    </p>
+                  </div>
+                  <p class="text-center text-xs font-medium text-charcoal-800/70">
+                    Chargez <code class="font-semibold">1000058911_2.jpg</code> depuis votre téléphone ou PC ci-dessous.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-lg border border-linen-200 bg-white px-3 py-1 text-xs font-semibold text-crimson-800">
+                  Souf Tabi3i 100% • 1000058911_2.jpg
+                </span>
+                <span id="jacketStatusText" class="text-xs font-medium text-charcoal-800/75">
+                  Référence : 1000058911_2.jpg
+                </span>
+              </div>
+
+              <h3 class="font-editorial mt-4 text-2xl font-semibold text-charcoal-900">
+                Veste / Manteau d’Hiver à Capuche en Souf Tabi3i 100%
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-charcoal-800/80">
+                Veste ou manteau d’hiver crème / blanc cassé en <strong>Souf Tabi3i 100%</strong>, doté d’une capuche, d’une fermeture zippée sur le devant, de deux poches et d’une bordure noire au crochet / à la broderie qui souligne la capuche, l’ouverture avant, les poches et les finitions.
+              </p>
+
+              <dl class="mt-5 grid grid-cols-2 gap-3 border-t border-linen-200 pt-4 text-xs">
+                <div>
+                  <dt class="font-semibold text-charcoal-800/65">Matière</dt>
+                  <dd class="mt-0.5 font-semibold text-charcoal-900">Souf Tabi3i 100% (Crème / Blanc cassé)</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-charcoal-800/65">Finitions</dt>
+                  <dd class="mt-0.5 font-semibold text-charcoal-900">Capuche, zip, poches &amp; bordure noire</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="mt-7 flex flex-col gap-2.5 border-t border-linen-200 pt-5 sm:flex-row">
+              <button
+                type="button"
+                data-select-piece="Veste / Manteau à capuche (1000058911_2.jpg)"
+                class="select-piece-btn flex-1 rounded-xl bg-charcoal-900 px-4 py-3 text-sm font-semibold text-linen-50 transition hover:bg-crimson-800"
+              >
+                Préparer un message pour cette pièce
+              </button>
+              <button
+                type="button"
+                data-open-modal="Veste / Manteau à capuche (1000058911_2.jpg)"
+                class="open-inquiry-modal-btn rounded-xl border border-linen-200 bg-white px-4 py-3 text-sm font-semibold text-charcoal-900 transition hover:bg-linen-100"
+              >
+                DM / WhatsApp
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte 2 : Cape / Poncho d'hiver ample (1000058908_2.jpg) -->
+          <article class="flex flex-col justify-between rounded-2xl border border-linen-200 bg-linen-50/70 p-6 shadow-2xs sm:p-8">
+            <div>
+              <div class="relative overflow-hidden rounded-2xl border border-linen-200 bg-white">
+                <img
+                  id="capeImg"
+                  src="./1000058908_2.jpg"
+                  alt="Cape ou poncho d'hiver ample crème / blanc cassé en Souf Tabi3i 100% avec capuche et bordure noire au crochet ou à la broderie (1000058908_2.jpg)"
+                  class="h-80 w-full object-cover object-top sm:h-96"
+                />
+                <!-- Cadre visuel éditorial propre affiché tant que 1000058908_2.jpg n'est pas chargé -->
+                <div id="capeFallback" class="hidden flex-col justify-between bg-linen-100 p-6 sm:h-96">
+                  <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-crimson-800">
+                    <span>Souf Tabi3i 100%</span>
+                    <span>1000058908_2.jpg</span>
+                  </div>
+                  <div class="my-auto flex flex-col items-center py-6 text-center">
+                    <svg class="h-28 w-28 text-charcoal-900" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path d="M44 25c0-8 32-8 32 0l5 14H39l5-14z" fill="#FAF8F4" />
+                      <path d="M39 39L18 99h84L81 39H39z" fill="#FAF8F4" />
+                      <path d="M20 95h80" stroke-width="3.2" stroke-dasharray="5 3" />
+                      <path d="M30 69l10 12M90 69l-10 12" stroke-dasharray="4 3" />
+                    </svg>
+                    <p class="font-editorial mt-3 text-xl font-semibold text-charcoal-900">
+                      Cape / Poncho d’Hiver Ample
+                    </p>
+                    <p class="mt-1 max-w-xs text-xs text-charcoal-800/75">
+                      Crème / blanc cassé • Coupe ample avec capuche • Bordure noire sur bords et ouvertures.
+                    </p>
+                  </div>
+                  <p class="text-center text-xs font-medium text-charcoal-800/70">
+                    Chargez <code class="font-semibold">1000058908_2.jpg</code> depuis votre téléphone ou PC ci-dessous.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-lg border border-linen-200 bg-white px-3 py-1 text-xs font-semibold text-crimson-800">
+                  Souf Tabi3i 100% • 1000058908_2.jpg
+                </span>
+                <span id="capeStatusText" class="text-xs font-medium text-charcoal-800/75">
+                  Référence : 1000058908_2.jpg
+                </span>
+              </div>
+
+              <h3 class="font-editorial mt-4 text-2xl font-semibold text-charcoal-900">
+                Cape / Poncho d’Hiver Ample en Souf Tabi3i 100%
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-charcoal-800/80">
+                Cape ou poncho d’hiver ample crème / blanc cassé en <strong>Souf Tabi3i 100%</strong> avec capuche et bordure noire au crochet / à la broderie soulignant les bords et les ouvertures, pensé pour une allure fluide et chaleureuse en extérieur.
+              </p>
+
+              <dl class="mt-5 grid grid-cols-2 gap-3 border-t border-linen-200 pt-4 text-xs">
+                <div>
+                  <dt class="font-semibold text-charcoal-800/65">Matière</dt>
+                  <dd class="mt-0.5 font-semibold text-charcoal-900">Souf Tabi3i 100% (Crème / Blanc cassé)</dd>
+                </div>
+                <div>
+                  <dt class="font-semibold text-charcoal-800/65">Coupe</dt>
+                  <dd class="mt-0.5 font-semibold text-charcoal-900">Ample à capuche &amp; bordure noire</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="mt-7 flex flex-col gap-2.5 border-t border-linen-200 pt-5 sm:flex-row">
+              <button
+                type="button"
+                data-select-piece="Cape / Poncho d'hiver ample (1000058908_2.jpg)"
+                class="select-piece-btn flex-1 rounded-xl bg-charcoal-900 px-4 py-3 text-sm font-semibold text-linen-50 transition hover:bg-crimson-800"
+              >
+                Préparer un message pour cette pièce
+              </button>
+              <button
+                type="button"
+                data-open-modal="Cape / Poncho d'hiver ample (1000058908_2.jpg)"
+                class="open-inquiry-modal-btn rounded-xl border border-linen-200 bg-white px-4 py-3 text-sm font-semibold text-charcoal-900 transition hover:bg-linen-100"
+              >
+                DM / WhatsApp
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chargement local direct des photos (téléphone ou PC) -->
+    <section id="photos" class="border-b border-linen-200 bg-linen-50 py-14 sm:py-18">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-linen-200 bg-white p-6 shadow-2xs sm:p-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-crimson-800">
+              Photos depuis votre téléphone ou PC
+            </p>
+            <h2 class="font-editorial mt-2 text-2xl font-semibold text-charcoal-900 sm:text-3xl">
+              Charger vos images directement dans la page
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-charcoal-800/80">
+              Sélectionnez vos fichiers photos depuis votre galerie téléphone ou votre ordinateur pour les afficher aussitôt dans les deux cartes ci-dessus.
+            </p>
+          </div>
+
+          <div class="mt-6 grid gap-6 md:grid-cols-2">
+            <!-- Upload 1 : 1000058911_2.jpg -->
+            <div class="rounded-xl border border-linen-200 bg-linen-50/70 p-5">
+              <label for="jacketFileInput" class="block text-sm font-semibold text-charcoal-900">
+                Veste / Manteau à capuche (<code class="text-xs">1000058911_2.jpg</code>)
+              </label>
+              <p class="mt-1 text-xs text-charcoal-800/70">
+                Appuyez sur le bouton pour choisir l’image sur votre appareil.
+              </p>
+              <div class="mt-3 flex flex-wrap items-center gap-3">
+                <label
+                  for="jacketFileInput"
+                  class="cursor-pointer rounded-xl bg-charcoal-900 px-4 py-2.5 text-xs font-semibold text-linen-50 transition hover:bg-crimson-800"
+                >
+                  Choisir photo veste
+                </label>
+                <input id="jacketFileInput" type="file" accept="image/*" class="sr-only" />
+                <span id="jacketChosenLabel" class="text-xs font-medium text-charcoal-800/75">
+                  En attente de fichier local (ou ./1000058911_2.jpg)
+                </span>
+              </div>
+            </div>
+
+            <!-- Upload 2 : 1000058908_2.jpg -->
+            <div class="rounded-xl border border-linen-200 bg-linen-50/70 p-5">
+              <label for="capeFileInput" class="block text-sm font-semibold text-charcoal-900">
+                Cape / Poncho d’hiver (<code class="text-xs">1000058908_2.jpg</code>)
+              </label>
+              <p class="mt-1 text-xs text-charcoal-800/70">
+                Appuyez sur le bouton pour choisir l’image sur votre appareil.
+              </p>
+              <div class="mt-3 flex flex-wrap items-center gap-3">
+                <label
+                  for="capeFileInput"
+                  class="cursor-pointer rounded-xl bg-charcoal-900 px-4 py-2.5 text-xs font-semibold text-linen-50 transition hover:bg-crimson-800"
+                >
+                  Choisir photo cape
+                </label>
+                <input id="capeFileInput" type="file" accept="image/*" class="sr-only" />
+                <span id="capeChosenLabel" class="text-xs font-medium text-charcoal-800/75">
+                  En attente de fichier local (ou ./1000058908_2.jpg)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 : Générateur de message direct (DM / WhatsApp) sans panier ni paiement -->
+    <section id="demande-directe" class="border-b border-linen-200 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-crimson-800">
+            Contact direct hors site • Sans panier
+          </p>
+          <h2 class="font-editorial mt-2 text-3xl font-semibold tracking-tight text-charcoal-900 sm:text-4xl">
+            Préparer un message à envoyer en DM ou sur WhatsApp
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-charcoal-800/80 sm:text-base">
+            Aucun achat ne se fait sur ce site. Choisissez la pièce concernée, ajoutez votre prénom ou question si vous le souhaitez, puis copiez le message ou ouvrez WhatsApp.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-8 lg:grid-cols-12">
+          <!-- Formulaire simple de préparation de message -->
+          <div class="space-y-4 rounded-2xl border border-linen-200 bg-linen-50/70 p-6 sm:p-8 lg:col-span-6">
+            <div>
+              <label for="pieceChoiceSelect" class="block text-sm font-semibold text-charcoal-900">
+                Pièce qui vous intéresse
+              </label>
+              <select
+                id="pieceChoiceSelect"
+                class="mt-1.5 w-full rounded-xl border border-linen-200 bg-white px-3.5 py-2.5 text-sm font-medium text-charcoal-900 focus:border-crimson-800 focus:outline-none"
+              >
+                <option value="Cape / Poncho d'hiver ample (1000058908_2.jpg)" selected>
+                  Cape / Poncho d’hiver ample (1000058908_2.jpg)
+                </option>
+                <option value="Veste / Manteau à capuche (1000058911_2.jpg)">
+                  Veste / Manteau à capuche (1000058911_2.jpg)
+                </option>
+                <option value="Les deux pièces (Cape + Veste à capuche)">
+                  Les deux pièces (Cape + Veste à capuche)
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label for="visitorNameField" class="block text-sm font-semibold text-charcoal-900">
+                Votre prénom ou nom (optionnel)
+              </label>
+              <input
+                id="visitorNameField"
+                type="text"
+                placeholder="Ex. Yasmine"
+                class="mt-1.5 w-full rounded-xl border border-linen-200 bg-white px-3.5 py-2.5 text-sm text-charcoal-900 focus:border-crimson-800 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="visitorQuestionField" class="block text-sm font-semibold text-charcoal-900">
+                Votre question ou précision (optionnel)
+              </label>
+              <textarea
+                id="visitorQuestionField"
+                rows="3"
+                placeholder="Ex. Disponibilité, taille, finitions en Souf Tabi3i 100%..."
+                class="mt-1.5 w-full rounded-xl border border-linen-200 bg-white px-3.5 py-2.5 text-sm text-charcoal-900 focus:border-crimson-800 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="livePublicUrlInput" class="block text-sm font-semibold text-charcoal-900">
+                Votre URL publique une fois publiée (optionnel)
+              </label>
+              <input
+                id="livePublicUrlInput"
+                type="url"
+                placeholder="Ex. https://sites.google.com/view/kabbous-chic ou https://..."
+                class="mt-1.5 w-full rounded-xl border border-linen-200 bg-white px-3.5 py-2.5 text-sm text-charcoal-900 focus:border-crimson-800 focus:outline-none"
+              />
+              <p class="mt-1 text-xs text-charcoal-800/70">
+                Si renseignée, cette URL sera ajoutée à la fin du message pour indiquer quelle vitrine a été consultée.
+              </p>
+            </div>
+          </div>
+
+          <!-- Aperçu du message prêt à copier / envoyer -->
+          <div class="flex flex-col justify-between rounded-2xl border border-linen-200 bg-linen-50 p-6 sm:p-8 lg:col-span-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-editorial text-2xl font-semibold text-charcoal-900">
+                  Message prêt à envoyer
+                </h3>
+                <span class="rounded-full bg-crimson-800/10 px-3 py-1 text-xs font-semibold text-crimson-800">
+                  DM / WhatsApp
+                </span>
+              </div>
+
+              <label for="generatedDirectMessage" class="sr-only">Message généré pour DM ou WhatsApp</label>
+              <textarea
+                id="generatedDirectMessage"
+                rows="7"
+                class="mt-4 w-full rounded-xl border border-linen-200 bg-white p-4 text-sm leading-relaxed text-charcoal-900 focus:border-crimson-800 focus:outline-none"
+              ></textarea>
+
+              <div id="directMessageBanner" role="status" aria-live="polite" class="mt-3 hidden rounded-xl border border-crimson-800/25 bg-crimson-800/10 px-4 py-2.5 text-xs font-semibold text-crimson-900"></div>
+            </div>
+
+            <div class="mt-5 space-y-2.5 border-t border-linen-200 pt-5">
+              <button
+                id="copyDirectMessageBtn"
+                type="button"
+                class="w-full rounded-xl bg-charcoal-900 px-4 py-3 text-sm font-semibold text-linen-50 transition hover:bg-crimson-800"
+              >
+                Copier le message pour DM / WhatsApp
+              </button>
+
+              <div class="grid gap-2.5 sm:grid-cols-3">
+                <a
+                  id="directWhatsappAnchor"
+                  href="https://wa.me/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center rounded-xl border border-linen-200 bg-white px-3 py-2.5 text-xs font-semibold text-charcoal-900 transition hover:bg-linen-100"
+                >
+                  Ouvrir WhatsApp
+                </a>
+                <a
+                  href="https://www.instagram.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center rounded-xl border border-linen-200 bg-white px-3 py-2.5 text-xs font-semibold text-charcoal-900 transition hover:bg-linen-100"
+                >
+                  Instagram DM
+                </a>
+                <a
+                  href="https://www.facebook.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center rounded-xl border border-linen-200 bg-white px-3 py-2.5 text-xs font-semibold text-charcoal-900 transition hover:bg-linen-100"
+                >
+                  Facebook
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 : Guide simple (0 €) pour obtenir une URL sur téléphone (Google Sites / Canva) ou PC (GitHub Pages) + Téléchargement HTML -->
+    <section id="url-gratuite" class="bg-linen-50 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-linen-200 bg-white p-6 shadow-2xs sm:p-8">
+          <div class="flex flex-col justify-between gap-4 border-b border-linen-200 pb-6 lg:flex-row lg:items-center">
+            <div class="max-w-2xl">
+              <p class="text-xs font-semibold uppercase tracking-wider text-crimson-800">
+                Obtenir une URL gratuite (0 €)
+              </p>
+              <h2 class="font-editorial mt-1.5 text-2xl font-semibold text-charcoal-900 sm:text-3xl">
+                Publier la page depuis votre téléphone ou un PC à 0 €
+              </h2>
+              <p class="mt-1.5 text-sm leading-relaxed text-charcoal-800/80">
+                Vous pouvez aussi télécharger directement ce fichier <code class="rounded bg-linen-100 px-1.5 py-0.5 text-xs font-semibold">index.html</code> pour le garder ou l’envoyer.
+              </p>
+            </div>
+
+            <div class="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
+              <button
+                id="downloadHtmlBtn"
+                type="button"
+                class="inline-flex items-center justify-center rounded-xl bg-crimson-800 px-5 py-3 text-sm font-semibold text-white shadow-2xs transition hover:bg-crimson-700"
+              >
+                Télécharger index.html
+              </button>
+            </div>
+          </div>
+          <p id="downloadStatusBanner" role="status" aria-live="polite" class="mt-3 hidden rounded-xl border border-linen-200 bg-linen-100 px-4 py-2 text-xs font-semibold text-charcoal-900"></p>
+
+          <div class="mt-6 grid gap-6 lg:grid-cols-3">
+            <!-- Téléphone 1 : Google Sites -->
+            <div class="rounded-2xl border-2 border-crimson-800/40 bg-linen-50/70 p-5">
+              <span class="rounded-full bg-crimson-800/10 px-3 py-1 text-xs font-semibold text-crimson-800">
+                Téléphone • Sans PC
+              </span>
+              <h3 class="font-editorial mt-3 text-xl font-semibold text-charcoal-900">
+                1. Google Sites sur mobile
+              </h3>
+              <ol class="mt-3 space-y-2 text-xs leading-relaxed text-charcoal-800/85 sm:text-sm">
+                <li><strong>1.</strong> Ouvrez <strong>sites.google.com</strong> dans le navigateur de votre téléphone avec votre compte Google.</li>
+                <li><strong>2.</strong> Créez un site, ajoutez le titre <strong>Kabbous Chic</strong>, la devise <em>« من أصالة جذورنا… نصنع أناقة تحكي حكايتنا. »</em> et vos photos des deux pièces en <em>Souf Tabi3i 100%</em>.</li>
+                <li><strong>3.</strong> Appuyez sur <strong>Publier</strong> pour obtenir immédiatement une URL gratuite (<code class="text-xs">https://sites.google.com/...</code>).</li>
+              </ol>
+            </div>
+
+            <!-- Téléphone 2 : Canva -->
+            <div class="rounded-2xl border border-linen-200 bg-linen-50/70 p-5">
+              <span class="rounded-full bg-linen-200/80 px-3 py-1 text-xs font-semibold text-charcoal-900">
+                Téléphone • Visuel facile
+              </span>
+              <h3 class="font-editorial mt-3 text-xl font-semibold text-charcoal-900">
+                2. Canva sur téléphone
+              </h3>
+              <ol class="mt-3 space-y-2 text-xs leading-relaxed text-charcoal-800/85 sm:text-sm">
+                <li><strong>1.</strong> Ouvrez Canva sur votre téléphone et choisissez un modèle de site web d’une page.</li>
+                <li><strong>2.</strong> Insérez vos photos <code class="text-xs">1000058911_2.jpg</code> et <code class="text-xs">1000058908_2.jpg</code>, la devise de la marque et vos coordonnées de contact direct.</li>
+                <li><strong>3.</strong> Cliquez sur <strong>Publier le site web</strong> pour récupérer un lien gratuit à partager en DM ou sur vos réseaux.</li>
+              </ol>
+            </div>
+
+            <!-- PC : GitHub Pages -->
+            <div class="rounded-2xl border border-linen-200 bg-linen-50/70 p-5">
+              <span class="rounded-full bg-linen-200/80 px-3 py-1 text-xs font-semibold text-charcoal-900">
+                PC • Quand vous êtes prêt
+              </span>
+              <h3 class="font-editorial mt-3 text-xl font-semibold text-charcoal-900">
+                3. GitHub Pages sur ordinateur
+              </h3>
+              <ol class="mt-3 space-y-2 text-xs leading-relaxed text-charcoal-800/85 sm:text-sm">
+                <li><strong>1.</strong> Créez un dépôt public gratuit sur <strong>github.com</strong>.</li>
+                <li><strong>2.</strong> Mettez le fichier <code class="text-xs font-semibold">index.html</code> (téléchargé ci-dessus) et vos deux images à la racine du dépôt.</li>
+                <li><strong>3.</strong> Ouvrez <strong>Settings &gt; Pages</strong>, choisissez la branche <em>main</em> et attendez 1 à 3 minutes pour obtenir votre URL <code class="text-xs">https://...github.io/.../</code>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page éditorial -->
+  <footer class="border-t border-linen-200 bg-linen-50 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <p class="font-editorial text-lg font-semibold text-charcoal-900">Kabbous Chic</p>
+        <p dir="rtl" lang="ar" class="font-ar mt-1 text-lg font-bold text-crimson-800">
+          من أصالة جذورنا… نصنع أناقة تحكي حكايتنا.
+        </p>
+        <p class="mt-1 text-xs text-charcoal-800/75">
+          Vitrine 0 € • Aucun panier ni achat en ligne sur le site • Contact direct par message.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-charcoal-900">
+        <a href="#collection" class="hover:text-crimson-800">Souf Tabi3i 100%</a>
+        <a href="#photos" class="hover:text-crimson-800">Photos</a>
+        <a href="#demande-directe" class="hover:text-crimson-800">Message Direct</a>
+        <a href="#url-gratuite" class="hover:text-crimson-800">URL Gratuite</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale de demande d'information / contact direct hors site -->
+  <div
+    id="inquiryModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="inquiryModalHeading"
+    class="modal-transition pointer-events-none fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-900/60 p-4 opacity-0"
+  >
+    <div class="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-linen-200 bg-white p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4 border-b border-linen-200 pb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-crimson-800">
+            Contact hors site • Pas de paiement en ligne
+          </p>
+          <h3 id="inquiryModalHeading" class="font-editorial mt-1 text-2xl font-semibold text-charcoal-900">
+            Message pour Kabbous Chic
+          </h3>
+        </div>
+        <button
+          id="closeInquiryModalBtn"
+          type="button"
+          aria-label="Fermer la fenêtre de contact"
+          class="rounded-xl border border-linen-200 bg-linen-50 p-2 text-charcoal-900 transition hover:bg-linen-100"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="mt-3 text-xs leading-relaxed text-charcoal-800/80 sm:text-sm">
+        L’achat ne se fait pas sur le site. Choisissez la pièce et copiez le message pour l’envoyer en DM ou sur WhatsApp.
+      </p>
+
+      <div class="mt-4 space-y-3">
+        <div>
+          <label for="modalPieceSelect" class="block text-xs font-semibold text-charcoal-900">
+            Pièce concernée
+          </label>
+          <select
+            id="modalPieceSelect"
+            class="mt-1 w-full rounded-xl border border-linen-200 bg-linen-50 px-3.5 py-2 text-sm font-medium text-charcoal-900 focus:border-crimson-800 focus:bg-white focus:outline-none"
+          >
+            <option value="Cape / Poncho d'hiver ample (1000058908_2.jpg)">
+              Cape / Poncho d’hiver ample (1000058908_2.jpg)
+            </option>
+            <option value="Veste / Manteau à capuche (1000058911_2.jpg)">
+              Veste / Manteau à capuche (1000058911_2.jpg)
+            </option>
+            <option value="Les deux pièces (Cape + Veste à capuche)">
+              Les deux pièces (Cape + Veste à capuche)
+            </option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modalNameInput" class="block text-xs font-semibold text-charcoal-900">
+            Votre prénom / nom (optionnel)
+          </label>
+          <input
+            id="modalNameInput"
+            type="text"
+            placeholder="Ex. Salma"
+            class="mt-1 w-full rounded-xl border border-linen-200 bg-linen-50 px-3.5 py-2 text-sm text-charcoal-900 focus:border-crimson-800 focus:bg-white focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="modalMessageTextarea" class="block text-xs font-semibold text-charcoal-900">
+            Texte prêt à copier
+          </label>
+          <textarea
+            id="modalMessageTextarea"
+            rows="5"
+            class="mt-1 w-full rounded-xl border border-linen-200 bg-linen-50 p-3.5 text-xs leading-relaxed text-charcoal-900 focus:border-crimson-800 focus:bg-white focus:outline-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <div id="modalStatusBanner" role="status" aria-live="polite" class="mt-3 hidden rounded-xl border border-linen-200 bg-linen-100 px-3.5 py-2 text-xs font-semibold text-charcoal-900"></div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-2.5 border-t border-linen-200 pt-4">
+        <button
+          id="copyModalMessageBtn"
+          type="button"
+          class="rounded-xl bg-charcoal-900 px-4 py-2.5 text-xs font-semibold text-linen-50 transition hover:bg-crimson-800 sm:text-sm"
+        >
+          Copier le message
+        </button>
+        <a
+          id="modalWhatsappAnchor"
+          href="https://wa.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-linen-200 bg-linen-50 px-4 py-2.5 text-xs font-semibold text-charcoal-900 transition hover:bg-linen-100 sm:text-sm"
+        >
+          WhatsApp
+        </a>
+        <a
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-linen-200 bg-linen-50 px-4 py-2.5 text-xs font-semibold text-charcoal-900 transition hover:bg-linen-100 sm:text-sm"
+        >
+          Instagram
+        </a>
+        <a
+          href="https://www.facebook.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-linen-200 bg-linen-50 px-4 py-2.5 text-xs font-semibold text-charcoal-900 transition hover:bg-linen-100 sm:text-sm"
+        >
+          Facebook
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Menu mobile
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+          mobileMenu.classList.toggle('hidden', isOpen);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // Gestion des photos 1000058911_2.jpg et 1000058908_2.jpg + repli visuel propre + chargement local
+      const jacketImg = document.getElementById('jacketImg');
+      const jacketFallback = document.getElementById('jacketFallback');
+      const jacketStatusText = document.getElementById('jacketStatusText');
+      const jacketFileInput = document.getElementById('jacketFileInput');
+      const jacketChosenLabel = document.getElementById('jacketChosenLabel');
+
+      const capeImg = document.getElementById('capeImg');
+      const capeFallback = document.getElementById('capeFallback');
+      const capeStatusText = document.getElementById('capeStatusText');
+      const capeFileInput = document.getElementById('capeFileInput');
+      const capeChosenLabel = document.getElementById('capeChosenLabel');
+
+      function activateFallback(imgEl, fallbackEl, statusEl, message) {
+        if (imgEl) imgEl.classList.add('hidden');
+        if (fallbackEl) {
+          fallbackEl.classList.remove('hidden');
+          fallbackEl.classList.add('flex');
+        }
+        if (statusEl) statusEl.textContent = message;
+      }
+
+      function showPhoto(imgEl, fallbackEl, statusEl, message) {
+        if (fallbackEl) {
+          fallbackEl.classList.add('hidden');
+          fallbackEl.classList.remove('flex');
+        }
+        if (imgEl) imgEl.classList.remove('hidden');
+        if (statusEl) statusEl.textContent = message;
+      }
+
+      if (jacketImg) {
+        jacketImg.addEventListener('error', function () {
+          activateFallback(
+            jacketImg,
+            jacketFallback,
+            jacketStatusText,
+            'Aperçu éditorial actif — chargez 1000058911_2.jpg ci-dessous'
+          );
+        });
+        jacketImg.addEventListener('load', function () {
+          showPhoto(
+            jacketImg,
+            jacketFallback,
+            jacketStatusText,
+            'Photo chargée : 1000058911_2.jpg'
+          );
+        });
+      }
+
+      if (capeImg) {
+        capeImg.addEventListener('error', function () {
+          activateFallback(
+            capeImg,
+            capeFallback,
+            capeStatusText,
+            'Aperçu éditorial actif — chargez 1000058908_2.jpg ci-dessous'
+          );
+        });
+        capeImg.addEventListener('load', function () {
+          showPhoto(
+            capeImg,
+            capeFallback,
+            capeStatusText,
+            'Photo chargée : 1000058908_2.jpg'
+          );
+        });
+      }
+
+      function wireFileLoader(inputEl, imgEl, fallbackEl, statusEl, labelEl) {
+        if (!inputEl) return;
+        inputEl.addEventListener('change', function () {
+          const file = inputEl.files && inputEl.files[0];
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            if (labelEl) labelEl.textContent = 'Fichier non reconnu comme image';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            if (ev.target && typeof ev.target.result === 'string' && imgEl) {
+              imgEl.src = ev.target.result;
+              showPhoto(
+                imgEl,
+                fallbackEl,
+                statusEl,
+                'Photo locale chargée : ' + file.name
+              );
+              if (labelEl) {
+                labelEl.textContent = 'Chargée : ' + file.name;
+              }
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      wireFileLoader(jacketFileInput, jacketImg, jacketFallback, jacketStatusText, jacketChosenLabel);
+      wireFileLoader(capeFileInput, capeImg, capeFallback, capeStatusText, capeChosenLabel);
+
+      // Copie presse-papiers compatible iframe / mobile
+      function copyToClipboard(text) {
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.focus();
+          area.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      // Générateur de message direct dans la section #demande-directe
+      const pieceChoiceSelect = document.getElementById('pieceChoiceSelect');
+      const visitorNameField = document.getElementById('visitorNameField');
+      const visitorQuestionField = document.getElementById('visitorQuestionField');
+      const livePublicUrlInput = document.getElementById('livePublicUrlInput');
+      const generatedDirectMessage = document.getElementById('generatedDirectMessage');
+      const copyDirectMessageBtn = document.getElementById('copyDirectMessageBtn');
+      const directWhatsappAnchor = document.getElementById('directWhatsappAnchor');
+      const directMessageBanner = document.getElementById('directMessageBanner');
+
+      function composeInquiryText(pieceVal, nameVal, questionVal, urlVal) {
+        const cleanName = (nameVal || '').trim();
+        const cleanQuestion = (questionVal || '').trim();
+        const cleanUrl = (urlVal || '').trim();
+
+        const lines = [
+          cleanName
+            ? 'Bonjour Kabbous Chic, je m’appelle ' + cleanName + '.'
+            : 'Bonjour Kabbous Chic,',
+          'Je vous contacte au sujet de la pièce suivante (Souf Tabi3i 100%) : ' + pieceVal + '.'
+        ];
+
+        if (cleanQuestion) {
+          lines.push('Ma question : ' + cleanQuestion);
+        } else {
+          lines.push('Pourriez-vous me renseigner sur la disponibilité et les détails par message direct ?');
+        }
+
+        if (cleanUrl) {
+          lines.push('Page consultée : ' + cleanUrl);
+        }
+
+        return lines.join('\n');
+      }
+
+      function refreshDirectSectionMessage() {
+        const piece = pieceChoiceSelect ? pieceChoiceSelect.value : 'Cape / Poncho d\'hiver ample (1000058908_2.jpg)';
+        const name = visitorNameField ? visitorNameField.value : '';
+        const question = visitorQuestionField ? visitorQuestionField.value : '';
+        const url = livePublicUrlInput ? livePublicUrlInput.value : '';
+
+        const msg = composeInquiryText(piece, name, question, url);
+        if (generatedDirectMessage) {
+          generatedDirectMessage.value = msg;
+        }
+        if (directWhatsappAnchor) {
+          directWhatsappAnchor.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(msg));
+        }
+      }
+
+      [pieceChoiceSelect, visitorNameField, visitorQuestionField, livePublicUrlInput].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', refreshDirectSectionMessage);
+        el.addEventListener('change', refreshDirectSectionMessage);
+      });
+
+      document.querySelectorAll('.select-piece-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const chosen = btn.getAttribute('data-select-piece');
+          if (chosen && pieceChoiceSelect) {
+            pieceChoiceSelect.value = chosen;
+            refreshDirectSectionMessage();
+            if (directMessageBanner) {
+              directMessageBanner.textContent = 'Pièce sélectionnée : ' + chosen + '. Message mis à jour ci-dessous.';
+              directMessageBanner.classList.remove('hidden');
+            }
+          }
+          const targetSection = document.getElementById('demande-directe');
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      if (copyDirectMessageBtn && generatedDirectMessage) {
+        copyDirectMessageBtn.addEventListener('click', function () {
+          const copied = copyToClipboard(generatedDirectMessage.value);
+          if (directMessageBanner) {
+            directMessageBanner.textContent = copied
+              ? 'Message copié ! Vous pouvez le coller dans DM, WhatsApp, Instagram ou Facebook.'
+              : 'Sélectionnez le texte puis copiez-le manuellement.';
+            directMessageBanner.classList.remove('hidden');
+          }
+        });
+      }
+
+      // Modale de demande d'information / contact direct
+      const inquiryModal = document.getElementById('inquiryModal');
+      const closeInquiryModalBtn = document.getElementById('closeInquiryModalBtn');
+      const modalPieceSelect = document.getElementById('modalPieceSelect');
+      const modalNameInput = document.getElementById('modalNameInput');
+      const modalMessageTextarea = document.getElementById('modalMessageTextarea');
+      const copyModalMessageBtn = document.getElementById('copyModalMessageBtn');
+      const modalWhatsappAnchor = document.getElementById('modalWhatsappAnchor');
+      const modalStatusBanner = document.getElementById('modalStatusBanner');
+
+      function refreshModalMessage() {
+        const piece = modalPieceSelect ? modalPieceSelect.value : 'Cape / Poncho d\'hiver ample (1000058908_2.jpg)';
+        const name = modalNameInput ? modalNameInput.value : '';
+        const url = livePublicUrlInput ? livePublicUrlInput.value : '';
+        const msg = composeInquiryText(piece, name, '', url);
+        if (modalMessageTextarea) {
+          modalMessageTextarea.value = msg;
+        }
+        if (modalWhatsappAnchor) {
+          modalWhatsappAnchor.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(msg));
+        }
+      }
+
+      function openInquiryModal(preselectedPiece) {
+        if (preselectedPiece && modalPieceSelect) {
+          const matchingOption = Array.from(modalPieceSelect.options).find(function (opt) {
+            return opt.value === preselectedPiece;
+          });
+          if (matchingOption) {
+            modalPieceSelect.value = preselectedPiece;
+          }
+        }
+        if (modalStatusBanner) {
+          modalStatusBanner.classList.add('hidden');
+        }
+        refreshModalMessage();
+
+        if (!inquiryModal) return;
+        inquiryModal.classList.remove('hidden');
+        inquiryModal.classList.add('flex');
+        setTimeout(function () {
+          inquiryModal.classList.remove('pointer-events-none', 'opacity-0');
+          inquiryModal.classList.add('opacity-100');
+        }, 10);
+      }
+
+      function closeInquiryModal() {
+        if (!inquiryModal) return;
+        inquiryModal.classList.add('pointer-events-none', 'opacity-0');
+        inquiryModal.classList.remove('opacity-100');
+        setTimeout(function () {
+          inquiryModal.classList.add('hidden');
+          inquiryModal.classList.remove('flex');
+        }, 180);
+      }
+
+      document.querySelectorAll('.open-inquiry-modal-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openInquiryModal(btn.getAttribute('data-open-modal'));
+        });
+      });
+
+      if (closeInquiryModalBtn) {
+        closeInquiryModalBtn.addEventListener('click', closeInquiryModal);
+      }
+
+      if (inquiryModal) {
+        inquiryModal.addEventListener('click', function (ev) {
+          if (ev.target === inquiryModal) {
+            closeInquiryModal();
+          }
+        });
+      }
+
+      if (modalPieceSelect) {
+        modalPieceSelect.addEventListener('change', refreshModalMessage);
+      }
+      if (modalNameInput) {
+        modalNameInput.addEventListener('input', refreshModalMessage);
+      }
+
+      if (copyModalMessageBtn && modalMessageTextarea) {
+        copyModalMessageBtn.addEventListener('click', function () {
+          const copied = copyToClipboard(modalMessageTextarea.value);
+          if (modalStatusBanner) {
+            modalStatusBanner.textContent = copied
+              ? 'Message copié dans le presse-papiers.'
+              : 'Sélectionnez le message pour le copier.';
+            modalStatusBanner.classList.remove('hidden');
+          }
+        });
+      }
+
+      // Téléchargement direct du fichier index.html
+      const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+      const downloadStatusBanner = document.getElementById('downloadStatusBanner');
+
+      if (downloadHtmlBtn) {
+        downloadHtmlBtn.addEventListener('click', function () {
+          try {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const blobUrl = URL.createObjectURL(blob);
+            const anchor = document.createElement('a');
+            anchor.href = blobUrl;
+            anchor.download = 'index.html';
+            document.body.appendChild(anchor);
+            anchor.click();
+            document.body.removeChild(anchor);
+            setTimeout(function () {
+              URL.revokeObjectURL(blobUrl);
+            }, 1000);
+
+            if (downloadStatusBanner) {
+              downloadStatusBanner.textContent = 'Téléchargement de index.html lancé.';
+              downloadStatusBanner.classList.remove('hidden');
+            }
+          } catch (err) {
+            if (downloadStatusBanner) {
+              downloadStatusBanner.textContent = 'Le téléchargement direct n’est pas disponible dans cet aperçu ; utilisez l’éditeur pour enregistrer index.html.';
+              downloadStatusBanner.classList.remove('hidden');
+            }
+          }
+        });
+      }
+
+      // Initialisation au chargement
+      refreshDirectSectionMessage();
+      refreshModalMessage();
+    })();
+  </script>
+</body>
+</html>
